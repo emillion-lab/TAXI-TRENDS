@@ -1,0 +1,33 @@
+name: build-data
+
+# Без push тригер нарочно: workflow, който пада на всеки push, вдига шум.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 6 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: emillion-lab/TAXI
+          path: taxi
+      - name: Build data
+        run: python3 scripts/build_data.py taxi data
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "няма промяна"
+          else
+            git commit -m "data: преизчислено от TAXI ($(date -u +%F))"
+            git push
+          fi
