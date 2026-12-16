@@ -21,7 +21,7 @@ App.tabs.overview=function(root){
   kp('С валиден лиценз',App.num(val[last]),App.sg(val[last]-val[0])+' от '+App.fs(ids[0]));
   kp('Компании с коли',App.num(nOps[last]),App.sg(nOps[last]-nOps[0])+' от '+App.fs(ids[0]));
   var sh=share[last];
-  kp('Дял на петте най-големи',sh==null?'—':sh+'%','по валидни коли, '+App.fs(ids[last]));
+  kp('Дял на петте най-големи',sh==null?'—':String(sh).replace('.',',')+'%','по валидни коли, '+App.fs(ids[last]));
   App.d('p','note','Последна снимка: '+App.fd(ids[last])+'. Последният период ('+App.fs(ids[last-1])+' → '+App.fs(ids[last])+'): '+App.num(nw[nw.length-1])+' нови номера в регистъра, '+App.num(gn[gn.length-1])+' излезли.',root);
 
   App.d('h2',null,'Парк във времето',root);
@@ -40,6 +40,6 @@ App.tabs.overview=function(root){
 
   App.d('h2',null,'Дял на петте най-големи',root);
   var h3=App.d('div',null,null,root);
-  App.lineChart(h3,{x:ids,h:190,zero:false,label:'Дял на петте най-големи компании по валидни коли',fmt:function(v){return v+'%';},series:[{name:'Дял по валидни коли',color:App.pal()[1],v:share}]});
+  App.lineChart(h3,{x:ids,h:190,zero:false,label:'Дял на петте най-големи компании по валидни коли',fmt:function(v){return String(v).replace('.',',')+'%';},series:[{name:'Дял по валидни коли',color:App.pal()[1],v:share}]});
 };
 })();
